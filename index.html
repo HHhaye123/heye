@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:18px}
+body{
+  font-family:"Noto Serif SC","EB Garamond",Georgia,"Songti SC",serif;
+  background:#fff;color:#2c3a2c;line-height:1.8;
+  -webkit-font-smoothing:antialiased
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:#c8e6c9;color:#1b3a1b}
+
+:root{
+  --green:#c8e6c9;--green-dark:#2e5a2e;
+  --text:#2c3a2c;--text-light:#6b7f6b;--text-muted:#8a9a8a;
+  --max-w:1000px;--pad:clamp(1.5rem,5vw,3rem);
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+  --nav-h:60px
+}
+.section-label{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;font-weight:500}
+h2.section-title{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:500;letter-spacing:-.01em;margin-bottom:3rem;font-family:"EB Garamond","Noto Serif SC",serif}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 var(--pad)}
+.section{padding:clamp(4rem,10vh,7rem) 0;border-bottom:1px solid rgba(0,0,0,.04)}
+.section:last-of-type{border-bottom:none}
+
+/* === Dark Navbar (参考 Quarto lostwildland) === */
+.nav-wrapper{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);background:#1a2a1a;transition:transform .35s var(--ease)}
+.nav-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;height:100%}
+.nav-brand{font-size:.85rem;font-weight:500;color:rgba(255,255,255,.9);letter-spacing:.08em;font-family:"EB Garamond",serif}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:.72rem;color:rgba(200,230,201,.6);letter-spacing:.15em;transition:color .3s;position:relative;padding:2px 0}
+.nav-links a::after{content:"";position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--green);transition:width .3s var(--ease)}
+.nav-links a:hover{color:var(--green)}
+.nav-links a:hover::after{width:100%}
+.nav-toggle{display:none;flex-direction:column;gap:4px;cursor:pointer;background:none;border:none;padding:4px;z-index:101}
+.nav-toggle span{display:block;width:24px;height:1.5px;background:rgba(255,255,255,.8);transition:transform .3s var(--ease),opacity .3s}
+
+/* === Hero === */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7faf7;text-align:center;position:relative;padding-top:var(--nav-h)}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem);font-weight:300;margin-bottom:.5rem;color:var(--text);font-family:"EB Garamond","Noto Serif SC",serif;letter-spacing:-.01em}
+.hero .sub{font-size:clamp(.95rem,1.6vw,1.15rem);font-weight:400;color:var(--text-muted);letter-spacing:.18em;font-family:"Noto Serif SC",serif}
+.hero .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:.65rem;letter-spacing:.2em;color:var(--text-muted);animation:float 2.4s ease-in-out infinite;font-family:"Noto Serif SC",serif}
+.hero .scroll-hint::after{content:"\2193";display:block;text-align:center;margin-top:4px;font-size:.85rem}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+
+/* === Works Grid === */
+.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2.5rem}
+.work-item{cursor:pointer;transition:transform .4s var(--ease);border-radius:2px}
+.work-item:hover{transform:translateY(-3px)}
+.work-item .img-wrap{aspect-ratio:4/3;overflow:hidden;border-radius:2px;background:#f0f7f0;position:relative}
+.work-item .img-wrap svg{width:100%;height:100%;display:block}
+.work-item .info{padding:1rem 0 0}
+.work-item .info .title{font-size:1.05rem;font-weight:500;margin-bottom:.15rem;font-family:"Noto Serif SC",serif}
+.work-item .info .meta{font-size:.78rem;color:var(--text-muted);letter-spacing:.03em}
+
+/* === Exhibition Cards === */
+.exh-list{display:flex;flex-direction:column;gap:2.5rem}
+.exh-card{display:grid;grid-template-columns:1.2fr 1.8fr;gap:2.5rem;align-items:start;border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:2.5rem}
+.exh-card:last-child{border-bottom:none;padding-bottom:0}
+.exh-card .img-wrap{aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:#f0f7f0;position:relative}
+.exh-card .img-wrap svg{width:100%;height:100%;display:block}
+.exh-card .body .title{font-size:1.15rem;font-weight:500;margin-bottom:.35rem;font-family:"Noto Serif SC",serif}
+.exh-card .body .date{font-size:.75rem;color:var(--text-muted);margin-bottom:.6rem;letter-spacing:.03em}
+.exh-card .body .desc{font-size:.88rem;color:var(--text-light);line-height:1.9}
+
+/* === Writings === */
+.writings-list{display:flex;flex-direction:column;gap:1.8rem}
+.writing-item{padding:1.2rem 0;border-bottom:1px solid rgba(0,0,0,.04);transition:padding-left .3s var(--ease)}
+.writing-item:hover{padding-left:.8rem}
+.writing-item .title{font-size:1.05rem;font-weight:500;margin-bottom:.2rem;font-family:"Noto Serif SC",serif}
+.writing-item .date{font-size:.72rem;color:var(--text-muted);margin-bottom:.4rem;letter-spacing:.05em}
+.writing-item .excerpt{font-size:.85rem;color:var(--text-light);line-height:1.9}
+
+/* === Journal === */
+.journal-list{display:flex;flex-direction:column;gap:2rem}
+.journal-entry{padding:1.2rem 0;border-bottom:1px solid rgba(0,0,0,.04)}
+.journal-entry:last-child{border-bottom:none}
+.journal-entry .date{font-size:.72rem;color:var(--text-muted);letter-spacing:.1em;margin-bottom:.4rem}
+.journal-entry .tag{display:inline-block;font-size:.6rem;letter-spacing:.12em;padding:2px 12px;border:1px solid #c8e6c9;border-radius:14px;color:var(--green-dark);margin-bottom:.6rem}
+.journal-entry .body{font-size:.88rem;color:var(--text);line-height:2.1;white-space:pre-line}
+
+/* === About === */
+.about-content{max-width:680px;font-size:.92rem;line-height:2.1;color:var(--text-light)}
+.about-content p{margin-bottom:1rem}
+
+/* === Contact === */
+.contact-content{display:flex;flex-direction:column;gap:.8rem}
+.contact-content a{display:inline-flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--text-muted);transition:color .3s;width:fit-content;padding:.2rem 0;font-family:"Noto Serif SC",serif}
+.contact-content a:hover{color:var(--green-dark)}
+
+/* === Footer === */
+footer{text-align:center;padding:3rem 2rem;font-size:.72rem;color:var(--text-muted);border-top:1px solid rgba(0,0,0,.04);font-family:"Noto Serif SC",serif}
+
+/* === Lightbox === */
+.lightbox{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;background:rgba(10,20,10,.88);cursor:pointer;backdrop-filter:blur(6px)}
+.lightbox.active{display:flex}
+.lightbox img{max-width:83vw;max-height:83vh;border-radius:2px;box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.lightbox .close{position:absolute;top:1.5rem;right:2rem;font-size:2rem;color:#fff;cursor:pointer;opacity:.5;transition:opacity .3s;line-height:1;background:none;border:none}
+.lightbox .close:hover{opacity:1}
+
+/* === Animations === */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* === Responsive === */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;background:rgba(20,35,20,.97);padding:5rem 2rem 2rem;gap:1.4rem;align-items:center;backdrop-filter:blur(14px)}
+  .nav-links.open a{font-size:.85rem;color:rgba(200,230,201,.7)}
+  .nav-toggle{display:flex}
+  .exh-card{grid-template-columns:1fr;gap:1.2rem}
+  .works-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.8rem}
+  .hero h1{font-size:clamp(2rem,9vw,3.2rem)}
+  html{font-size:16px}
+}
+@media(min-width:769px){.nav-links{display:flex!important}}
+</style>
+</head>
+<body>
+
+<div class="nav-wrapper" id="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">Portfolio</span>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#works">作品</a></li>
+      <li><a href="#exhibitions">展览</a></li>
+      <li><a href="#writings">写作</a></li>
+      <li><a href="#journal">日记·诗歌</a></li>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </div>
+</div>
+
+<section class="hero" id="hero">
+  <div>
+    <h1>姓名</h1>
+    <p class="sub">当代艺术实践</p>
+    <p class="scroll-hint">向下滚动</p>
+  </div>
+</section>
+
+<section class="section" id="works">
+  <div class="container">
+    <p class="section-label">Works</p>
+    <h2 class="section-title">装置作品</h2>
+    <div class="works-grid" id="worksGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="exhibitions">
+  <div class="container">
+    <p class="section-label">Exhibitions</p>
+    <h2 class="section-title">展览方案</h2>
+    <div class="exh-list" id="exhList"></div>
+  </div>
+</section>
+
+<section class="section" id="writings">
+  <div class="container">
+    <p class="section-label">Writings</p>
+    <h2 class="section-title">写作</h2>
+    <div class="writings-list" id="writingsList"></div>
+  </div>
+</section>
+
+<section class="section" id="journal">
+  <div class="container">
+    <p class="section-label">Journal &amp; Poetry</p>
+    <h2 class="section-title">日记 · 诗歌</h2>
+    <div class="journal-list" id="journalList"></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <p class="section-label">About</p>
+    <h2 class="section-title">关于</h2>
+    <div class="about-content" id="aboutContent"></div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">联系</h2>
+    <div class="contact-content" id="contactContent"></div>
+  </div>
+</section>
+
+<footer>&copy; 2026</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="作品预览">
+</div>
+
+<script>
+function makeArtSVG(w,h){var g1="#c8e6c9",g2="#a5d6a7",g3="#81c784";var shapes=['<rect x="'+(w*0.1)+'" y="'+(h*0.15)+'" width="'+(w*0.25)+'" height="'+(h*0.25)+'" fill="'+g1+'" rx="2"/>','<circle cx="'+(w*0.72)+'" cy="'+(h*0.38)+'" r="'+(Math.min(w,h)*0.11)+'" fill="'+g2+'" opacity=".7"/>','<rect x="'+(w*0.42)+'" y="'+(h*0.58)+'" width="'+(w*0.38)+'" height="'+(h*0.22)+'" fill="'+g3+'" opacity=".45" rx="2"/>','<line x1="'+(w*0.12)+'" y1="'+(h*0.82)+'" x2="'+(w*0.82)+'" y2="'+(h*0.18)+'" stroke="'+g2+'" stroke-width="1" opacity=".35"/>','<circle cx="'+(w*0.28)+'" cy="'+(h*0.72)+'" r="'+(Math.min(w,h)*0.035)+'" fill="none" stroke="'+g1+'" stroke-width="2"/>'];var chosen=shapes.filter(function(){return Math.random()>0.4}).join("");return'<svg viewBox="0 0 '+w+" "+h+'" xmlns="http://www.w3.org/2000/svg"><rect width="'+w+'" height="'+h+'" fill="#f4faf4"/>'+(chosen||shapes[0])+"</svg>"}
+var data={works:[{title:"空间的边界",year:"2025",medium:"综合材料、灯管、传感器"},{title:"浮尘",year:"2024",medium:"透明织物、风动装置、投影"},{title:"回声室",year:"2024",medium:"声音装置、麦克风阵列、LED"},{title:"无序之序",year:"2023",medium:"钢架、绳索、现成品"},{title:"渗透",year:"2023",medium:"宣纸、墨、水循环系统"}],exhibitions:[{title:"在间隙之间",date:"2025",venue:"上海当代艺术空间",desc:"策展方案：邀请五位艺术家围绕\u201c间隙\u201d主题展开创作。展览空间被设计为一系列半透膜般的隔断，作品之间互相渗透与对话。"},{title:"日常的陌生化",date:"2024",venue:"北京\u00b7项目空间",desc:'群展方案：以俄国形式主义\u201c陌生化\u201d理论为框架，重新审视日常物的艺术潜能。展览手册包含每位艺术家的创作方法论访谈。'},{title:"景观与记忆",date:"2023",venue:"广州\u00b7在地实验",desc:"城市介入方案：在三个城中村空置空间中展开，作品回应各自场地的历史与肌理。展览周期为三周。"}],writings:[{title:"论当代装置艺术中的\u201c场域\u201d",date:"2025.03",excerpt:"从空间现象学的角度出发，讨论装置艺术如何通过物理空间的重构建立起一种感知的场域\u2026\u2026"},{title:"展览作为媒介\u2014\u2014策展实践中的叙事转向",date:"2024.11",excerpt:"策展不再仅仅是作品的选择与陈列，而是成为一种独立的媒介实践，展览本身即是叙事\u2026\u2026"},{title:"物、痕迹与时间\u2014\u2014关于材料语言的笔记",date:"2024.06",excerpt:"材料不仅仅是形式的载体，也是时间的容器。在装置艺术中，材料的选择本身就是一种语言行为\u2026\u2026"},{title:"重访极简主义：从罗伯特\u00b7莫里斯到当代",date:"2023.12",excerpt:"极简主义对空间与观者身体关系的关注，在今天的装置实践中仍然具有未被穷尽的潜力\u2026\u2026"},{title:"档案与遗忘：当代艺术中的记忆政治",date:"2023.08",excerpt:"当档案成为艺术媒介，它同时承载着保存与遗忘的双重叙事\u2026\u2026"}],journal:[{date:"2026.01.15",tag:"日记",body:"工作室窗外的三角梅开了一整个冬天。上午重新调整了那件悬挂装置的钢丝拉力，间距从15cm改到11cm之后，整体节奏感完全不一样了。有时候就是差那么几厘米。"},{date:"2025.12.03",tag:"诗歌",body:"光从缝隙中渗入\\n像一句没有说完的话\\n停在半空\\n我们称之为\u201c在场\u201d"},{date:"2025.09.22",tag:"日记",body:"今天去看了那个关于声音的群展。其中一个作品用了极低频率的震动，站在那个空间里，感觉内脏在共振。出来后整个世界都不太一样了。"},{date:"2025.07.08",tag:"诗歌",body:"把一件物品放置于此\\n让它与世界保持距离\\n它就是它自己了\\n而这正是它最陌生的样子"},{date:"2025.04.17",tag:"日记",body:"最近在重读《知觉现象学》。梅洛-庞蒂说\u201c身体是我们拥有一个世界的一般方式\u201d。装置艺术恰恰是在做这件事。"}],about:["当代艺术创作者与写作者，目前工作生活于上海。创作媒介涉及装置、声音与空间干预，关注日常物的再语境化以及感知边界的松动。","文章见于《艺术当代》《画刊》等刊物。曾参与策划多个群展与驻地项目。","目前的工作围绕三个线索展开：物的诗学、空间的叙事、感知的政治。"]};function render(){var g=document.getElementById("worksGrid");g.innerHTML=data.works.map(function(d){var s=makeArtSVG(400,300);return'<div class="work-item" data-svg="'+encodeURIComponent(s)+'"><div class="img-wrap">'+s+'</div><div class=info><div class=title>'+d.title+'</div><div class=meta>'+d.year+" / "+d.medium+"</div></div></div>"}).join("");document.getElementById("exhList").innerHTML=data.exhibitions.map(function(d){return'<div class="exh-card reveal"><div class="img-wrap">'+makeArtSVG(480,300)+'</div><div class=body><div class=title>'+d.title+'</div><div class=date>'+d.date+" / "+d.venue+'</div><div class=desc>'+d.desc+"</div></div></div>"}).join("");document.getElementById("writingsList").innerHTML=data.writings.map(function(d){return'<div class="writing-item reveal"><div class=title>'+d.title+'</div><div class=date>'+d.date+'</div><div class=excerpt>'+d.excerpt+"</div></div>"}).join("");document.getElementById("journalList").innerHTML=data.journal.map(function(d){return'<div class="journal-entry reveal"><div class=date>'+d.date+'</div><div class=tag>'+d.tag+'</div><div class=body>'+d.body+"</div></div>"}).join("");document.getElementById("aboutContent").innerHTML=data.about.map(function(p){return'<p class="reveal">'+p+"</p>"}).join("");document.getElementById("contactContent").innerHTML='<a href="mailto:hello@example.com" class="reveal">hello@example.com</a><a href="#" class="reveal" target=_blank>Instagram</a><a href="#" class="reveal" target=_blank>\u5fae\u4fe1\u516c\u4f17\u53f7</a>'}
+var lb=document.getElementById("lightbox"),lbImg=document.getElementById("lightboxImg");document.getElementById("worksGrid").addEventListener("click",function(e){var t=e.target.closest(".work-item");if(t){var s=t.getAttribute("data-svg");s&&(lbImg.src="data:image/svg+xml,"+s,lb.classList.add("active"),document.body.style.overflow="hidden")}});document.getElementById("lightboxClose").addEventListener("click",function(){lb.classList.remove("active"),document.body.style.overflow=""});lb.addEventListener("click",function(e){e.target===this&&(lb.classList.remove("active"),document.body.style.overflow="")});function observeReveal(){var io=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add("visible"),io.unobserve(e.target))})},{threshold:.1});document.querySelectorAll(".reveal").forEach(function(e){io.observe(e)})}var lastY=0;window.addEventListener("scroll",function(){var y=window.scrollY,n=document.getElementById("nav");n.style.transform=y>lastY&&y>80?"translateY(-100%)":"translateY(0)",lastY=y});document.getElementById("navToggle").addEventListener("click",function(){document.getElementById("navLinks").classList.toggle("open")});document.querySelectorAll("#navLinks a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("navLinks").classList.remove("open")})});render();observeReveal();
+</script>
+</body>
+</html>
