@@ -122,9 +122,32 @@ footer{text-align:center;padding:3rem 2rem;font-size:.72rem;color:var(--text-mut
   .hero h1{font-size:clamp(2rem,9vw,3.2rem)}
   html{font-size:16px}
 }
-@media(min-width:769px){.nav-links{display:flex!important}}
-</style>
-</head>
+ @media(min-width:769px){.nav-links{display:flex!important}}
+/* Edit */
+.edit-bar{position:fixed;bottom:2rem;right:2rem;z-index:9999;display:flex;gap:.5rem;flex-direction:column;align-items:flex-end}
+.edit-btn{width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 4px 16px rgba(0,0,0,.15);transition:all .3s var(--ease);background:#1a2a1a;color:#c8e6c9}
+.edit-btn:hover{transform:scale(1.08)}
+.edit-btn.active{background:#c8e6c9;color:#1a2a1a}
+.edit-actions{display:none;flex-direction:column;gap:.4rem}
+.edit-actions.show{display:flex}
+.edit-actions button{font-size:.72rem;padding:6px 14px;border:none;border-radius:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:all .2s;font-family:"Noto Serif SC",serif}
+.edit-actions .save-btn{background:#1a2a1a;color:#c8e6c9}
+.edit-actions .reset-btn{background:#e8d5d5;color:#8b3a3a}
+.editing [contenteditable]{cursor:text;outline:none;transition:background .2s;border-radius:2px;padding:1px 3px;margin:-1px -3px}
+.editing [contenteditable]:hover{background:rgba(200,230,201,.15)}
+.editing [contenteditable]:focus{background:rgba(200,230,201,.25);border:1px dashed #a5d6a7;padding:0 2px;margin:-1px -3px}
+.editing .img-wrap{cursor:pointer;position:relative}
+.editing .img-wrap::after{content:"\270E \6362\56fe";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.75rem;color:#fff;background:rgba(0,0,0,.6);padding:6px 16px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;letter-spacing:.05em;font-family:"Noto Serif SC",serif}
+.editing .img-wrap:hover::after{opacity:1}
+.editing .img-wrap input[type=file]{display:none}
+.item-del{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(200,100,100,.8);color:#fff;font-size:.7rem;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:5;line-height:1}
+.item-del:hover{background:rgba(180,60,60,.9)}
+.editing .item-del{display:flex}
+.add-btn{display:none;width:100%;padding:12px;border:1px dashed rgba(0,0,0,.1);border-radius:4px;background:transparent;cursor:pointer;font-size:.8rem;color:var(--text-muted);transition:all .2s;font-family:"Noto Serif SC",serif;margin-top:.5rem}
+.add-btn:hover{background:rgba(200,230,201,.15);border-color:var(--green);color:var(--green-dark)}
+.editing .add-btn{display:block}
+ </style>
+ </head>
 <body>
 
 <div class="nav-wrapper" id="nav">
@@ -199,6 +222,14 @@ footer{text-align:center;padding:3rem 2rem;font-size:.72rem;color:var(--text-mut
 </section>
 
 <footer>&copy; 2026</footer>
+<!-- Edit Bar -->
+<div class="edit-bar" id="editBar">
+  <div class="edit-actions" id="editActions">
+    <button class="save-btn" onclick="saveEditedContent()">保存</button>
+    <button class="reset-btn" onclick="resetContent()">恢复默认</button>
+  </div>
+  <button class="edit-btn" id="editToggle" onclick="toggleEdit()" title="编辑">✎</button>
+</div>
 
 <div class="lightbox" id="lightbox">
   <button class="close" id="lightboxClose">&times;</button>
@@ -209,6 +240,13 @@ footer{text-align:center;padding:3rem 2rem;font-size:.72rem;color:var(--text-mut
 function makeArtSVG(w,h){var g1="#c8e6c9",g2="#a5d6a7",g3="#81c784";var shapes=['<rect x="'+(w*0.1)+'" y="'+(h*0.15)+'" width="'+(w*0.25)+'" height="'+(h*0.25)+'" fill="'+g1+'" rx="2"/>','<circle cx="'+(w*0.72)+'" cy="'+(h*0.38)+'" r="'+(Math.min(w,h)*0.11)+'" fill="'+g2+'" opacity=".7"/>','<rect x="'+(w*0.42)+'" y="'+(h*0.58)+'" width="'+(w*0.38)+'" height="'+(h*0.22)+'" fill="'+g3+'" opacity=".45" rx="2"/>','<line x1="'+(w*0.12)+'" y1="'+(h*0.82)+'" x2="'+(w*0.82)+'" y2="'+(h*0.18)+'" stroke="'+g2+'" stroke-width="1" opacity=".35"/>','<circle cx="'+(w*0.28)+'" cy="'+(h*0.72)+'" r="'+(Math.min(w,h)*0.035)+'" fill="none" stroke="'+g1+'" stroke-width="2"/>'];var chosen=shapes.filter(function(){return Math.random()>0.4}).join("");return'<svg viewBox="0 0 '+w+" "+h+'" xmlns="http://www.w3.org/2000/svg"><rect width="'+w+'" height="'+h+'" fill="#f4faf4"/>'+(chosen||shapes[0])+"</svg>"}
 var data={works:[{title:"空间的边界",year:"2025",medium:"综合材料、灯管、传感器"},{title:"浮尘",year:"2024",medium:"透明织物、风动装置、投影"},{title:"回声室",year:"2024",medium:"声音装置、麦克风阵列、LED"},{title:"无序之序",year:"2023",medium:"钢架、绳索、现成品"},{title:"渗透",year:"2023",medium:"宣纸、墨、水循环系统"}],exhibitions:[{title:"在间隙之间",date:"2025",venue:"上海当代艺术空间",desc:"策展方案：邀请五位艺术家围绕\u201c间隙\u201d主题展开创作。展览空间被设计为一系列半透膜般的隔断，作品之间互相渗透与对话。"},{title:"日常的陌生化",date:"2024",venue:"北京\u00b7项目空间",desc:'群展方案：以俄国形式主义\u201c陌生化\u201d理论为框架，重新审视日常物的艺术潜能。展览手册包含每位艺术家的创作方法论访谈。'},{title:"景观与记忆",date:"2023",venue:"广州\u00b7在地实验",desc:"城市介入方案：在三个城中村空置空间中展开，作品回应各自场地的历史与肌理。展览周期为三周。"}],writings:[{title:"论当代装置艺术中的\u201c场域\u201d",date:"2025.03",excerpt:"从空间现象学的角度出发，讨论装置艺术如何通过物理空间的重构建立起一种感知的场域\u2026\u2026"},{title:"展览作为媒介\u2014\u2014策展实践中的叙事转向",date:"2024.11",excerpt:"策展不再仅仅是作品的选择与陈列，而是成为一种独立的媒介实践，展览本身即是叙事\u2026\u2026"},{title:"物、痕迹与时间\u2014\u2014关于材料语言的笔记",date:"2024.06",excerpt:"材料不仅仅是形式的载体，也是时间的容器。在装置艺术中，材料的选择本身就是一种语言行为\u2026\u2026"},{title:"重访极简主义：从罗伯特\u00b7莫里斯到当代",date:"2023.12",excerpt:"极简主义对空间与观者身体关系的关注，在今天的装置实践中仍然具有未被穷尽的潜力\u2026\u2026"},{title:"档案与遗忘：当代艺术中的记忆政治",date:"2023.08",excerpt:"当档案成为艺术媒介，它同时承载着保存与遗忘的双重叙事\u2026\u2026"}],journal:[{date:"2026.01.15",tag:"日记",body:"工作室窗外的三角梅开了一整个冬天。上午重新调整了那件悬挂装置的钢丝拉力，间距从15cm改到11cm之后，整体节奏感完全不一样了。有时候就是差那么几厘米。"},{date:"2025.12.03",tag:"诗歌",body:"光从缝隙中渗入\\n像一句没有说完的话\\n停在半空\\n我们称之为\u201c在场\u201d"},{date:"2025.09.22",tag:"日记",body:"今天去看了那个关于声音的群展。其中一个作品用了极低频率的震动，站在那个空间里，感觉内脏在共振。出来后整个世界都不太一样了。"},{date:"2025.07.08",tag:"诗歌",body:"把一件物品放置于此\\n让它与世界保持距离\\n它就是它自己了\\n而这正是它最陌生的样子"},{date:"2025.04.17",tag:"日记",body:"最近在重读《知觉现象学》。梅洛-庞蒂说\u201c身体是我们拥有一个世界的一般方式\u201d。装置艺术恰恰是在做这件事。"}],about:["当代艺术创作者与写作者，目前工作生活于上海。创作媒介涉及装置、声音与空间干预，关注日常物的再语境化以及感知边界的松动。","文章见于《艺术当代》《画刊》等刊物。曾参与策划多个群展与驻地项目。","目前的工作围绕三个线索展开：物的诗学、空间的叙事、感知的政治。"]};function render(){var g=document.getElementById("worksGrid");g.innerHTML=data.works.map(function(d){var s=makeArtSVG(400,300);return'<div class="work-item" data-svg="'+encodeURIComponent(s)+'"><div class="img-wrap">'+s+'</div><div class=info><div class=title>'+d.title+'</div><div class=meta>'+d.year+" / "+d.medium+"</div></div></div>"}).join("");document.getElementById("exhList").innerHTML=data.exhibitions.map(function(d){return'<div class="exh-card reveal"><div class="img-wrap">'+makeArtSVG(480,300)+'</div><div class=body><div class=title>'+d.title+'</div><div class=date>'+d.date+" / "+d.venue+'</div><div class=desc>'+d.desc+"</div></div></div>"}).join("");document.getElementById("writingsList").innerHTML=data.writings.map(function(d){return'<div class="writing-item reveal"><div class=title>'+d.title+'</div><div class=date>'+d.date+'</div><div class=excerpt>'+d.excerpt+"</div></div>"}).join("");document.getElementById("journalList").innerHTML=data.journal.map(function(d){return'<div class="journal-entry reveal"><div class=date>'+d.date+'</div><div class=tag>'+d.tag+'</div><div class=body>'+d.body+"</div></div>"}).join("");document.getElementById("aboutContent").innerHTML=data.about.map(function(p){return'<p class="reveal">'+p+"</p>"}).join("");document.getElementById("contactContent").innerHTML='<a href="mailto:hello@example.com" class="reveal">hello@example.com</a><a href="#" class="reveal" target=_blank>Instagram</a><a href="#" class="reveal" target=_blank>\u5fae\u4fe1\u516c\u4f17\u53f7</a>'}
 var lb=document.getElementById("lightbox"),lbImg=document.getElementById("lightboxImg");document.getElementById("worksGrid").addEventListener("click",function(e){var t=e.target.closest(".work-item");if(t){var s=t.getAttribute("data-svg");s&&(lbImg.src="data:image/svg+xml,"+s,lb.classList.add("active"),document.body.style.overflow="hidden")}});document.getElementById("lightboxClose").addEventListener("click",function(){lb.classList.remove("active"),document.body.style.overflow=""});lb.addEventListener("click",function(e){e.target===this&&(lb.classList.remove("active"),document.body.style.overflow="")});function observeReveal(){var io=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add("visible"),io.unobserve(e.target))})},{threshold:.1});document.querySelectorAll(".reveal").forEach(function(e){io.observe(e)})}var lastY=0;window.addEventListener("scroll",function(){var y=window.scrollY,n=document.getElementById("nav");n.style.transform=y>lastY&&y>80?"translateY(-100%)":"translateY(0)",lastY=y});document.getElementById("navToggle").addEventListener("click",function(){document.getElementById("navLinks").classList.toggle("open")});document.querySelectorAll("#navLinks a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("navLinks").classList.remove("open")})});render();observeReveal();
+</script>
+<script>
+var em=false;
+function toggleEdit(){em=!em;document.getElementById('editToggle').classList.toggle('active');document.getElementById('editActions').classList.toggle('show');document.body.classList.toggle('editing');var e=document.querySelectorAll('[contenteditable]');for(var i=0;i<e.length;i++){e[i].setAttribute('contenteditable',em?'true':'false')}}
+function saveEditedContent(){localStorage.setItem('pd',JSON.stringify({name:document.querySelector('.ed-hero-name').textContent,sub:document.querySelector('.ed-hero-sub').textContent}));alert('\u5df2\u4fdd\u5b58')}
+function resetContent(){if(!confirm('\u786e\u5b9a\u6062\u590d?'))return;localStorage.removeItem('pd');location.reload()}
+try{var p=JSON.parse(localStorage.getItem('pd'));if(p&&p.name){document.querySelector('.ed-hero-name').textContent=p.name;document.querySelector('.ed-hero-sub').textContent=p.sub}}catch(e){}
 </script>
 </body>
 </html>
